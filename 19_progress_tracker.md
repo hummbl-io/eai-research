@@ -38,6 +38,20 @@
 
 ---
 
+## 🔴 Weaknesses Analysis (Doc 22)
+
+| Area | Hardness | Key Gap |
+|------|----------|---------|
+| Regulatory (Doc 16) | MEDIUM | Surface survey, no specific compliance guidance |
+| Research Agenda (Doc 18) | MEDIUM | Lists questions, doesn't answer them |
+| Open Questions (Doc 10) | MEDIUM | Comprehensive list, not actionable |
+| Internal Recon (Doc 11) | LOW-MEDIUM | Basic mapping, no integration specs |
+| Recommendations (Doc 05) | LOW-MEDIUM | Strategic, not tactical |
+
+*See Doc 22 for detailed analysis.*
+
+---
+
 ## 🔴 Open Questions (Requires Answers)
 
 ### Critical (Blocking Progress)
