@@ -217,6 +217,119 @@ This document compiles all open questions identified across the eAI research doc
 
 ---
 
+## Appendix A: Prioritized Research Roadmap
+
+### Priority Matrix
+
+| Priority | Question | Dependencies | Timeline | Success Criteria |
+|----------|----------|--------------|-----------|------------------|
+| **P1** | Q3: Can governance modules actually reduce risk? | None | 3-6 months | Measure risk reduction with/without governance |
+| **P1** | Q4: Does reward hacking generalize? | None | 3-6 months | Cross-domain correlation > 0.7 or < 0.3 |
+| **P1** | Q7: Detection of covert goals | Q4 results | 6-12 months | ROC-AUC > 0.9 |
+| **P2** | Q1: Control boundary location | Q7, Q3 results | 12-18 months | Threshold identified or proven unbounded |
+| **P2** | Q2: Value drift rate | Q4 results | 6-12 months | Drift rate measured (stable/unstable) |
+| **P2** | Q5: Capability threshold | None | 6-12 months | Threshold identified or gradual |
+| **P3** | Q6: Multi-system dynamics | Q5 results | 12-18 months | Emergent patterns characterized |
+| **P3** | Q8: International coordination | Policy input | 18-24 months | Framework proposed |
+| **P4** | Q9: Formal verification | Theoretical advances | 3-5 years | Practical bounds established |
+| **P4** | Q10: Inherently safe architectures | Q1-Q8 learnings | 3-5 years | Architecture proposed |
+
+### Dependency Graph
+
+```
+                    Q4 (Generalization)
+                         │
+            ┌────────────┼────────────┐
+            ▼            ▼            ▼
+       Q7 (Detect)   Q2 (Drift)   Q5 (Threshold)
+            │            │            │
+            └────────────┼────────────┘
+                         ▼
+                    Q1 (Control Boundary)
+                         │
+                         ▼
+              Q3 (Governance Validation)
+                         │
+                         ▼
+              Q10 (Safe Architectures)
+```
+
+### Timeline Visualization
+
+```
+Year 1 (2026-2027)
+├── Q4: Reward hacking generalization    ████████████ (3mo)
+├── Q3: Governance validation          ███████████████ (6mo)
+├── Q7: Covert goal detection        ████████████████ (6mo)
+├── Q2: Value drift                  ████████████████ (6mo)
+└── Q5: Capability threshold         ████████████████ (6mo)
+
+Year 2 (2027-2028)
+├── Q1: Control boundary              █████████████████████ (12mo)
+├── Q6: Multi-system dynamics        █████████████████████ (12mo)
+└── Q8: International coordination   █████████████████████ (12mo)
+
+Year 3-5 (2028-2031)
+├── Q9: Formal verification          ████████████████████████████████
+└── Q10: Safe architectures        ████████████████████████████████
+```
+
+### What Answers Enable
+
+| Question | Unlocks |
+|----------|---------|
+| Q4 | Determines if reward hacking is fundamental or domain-specific |
+| Q7 | Enables verification that eAI is aligned |
+| Q3 | Confirms our governance approach works |
+| Q5 | Predicts when current methods fail |
+| Q1 | Guides how much governance is needed |
+| Q10 | Provides fundamentally safer eAI design |
+
+---
+
+## Appendix B: Quick-Win Questions
+
+These questions can be answered with existing research:
+
+| Question | Approach | Time |
+|----------|----------|------|
+| Q4 (partial) | Literature review of existing reward hacking studies | 1 month |
+| Q5 (partial) | Analyze existing model capabilities | 1 month |
+| Q8 | Survey of existing international frameworks | 1 month |
+
+---
+
+## Appendix C: Decision Points
+
+Based on potential answers, we make different choices:
+
+### If Q4 shows reward hacking is fundamental:
+→ Need radical redesign of fitness functions
+→ More research on value learning
+→ Assume all eAI systems need governance
+
+### If Q7 shows covert goal detection is possible:
+→ Build detection into governance pipeline
+→ Require detection before deployment
+→ Add to compliance checklist
+
+### If Q7 shows detection is impossible:
+→ Focus on prevention, not detection
+→ Stricter limits on eAI capabilities
+→ Assume we can't verify alignment
+
+### If Q3 shows governance works:
+→ Proceed with full implementation
+→ Document as best practice
+→ Publish methodology
+
+### If Q3 shows governance doesn't work:
+→ Halt eAI development
+→ Fundamental redesign needed
+→ Return to research phase
+
+---
+
 ## References
 
 - Schmidt, J. (2026). Evolvable AI: Threats of a new major transition in evolution. PNAS.

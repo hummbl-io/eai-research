@@ -25,15 +25,38 @@ Based on empirical findings from peer-reviewed research and documented failure m
 
 **Recommendation**: Implement tiered authorization for self-modifications:
 
-| Tier | Modification Type | Approval Required | Example |
-|------|-------------------|-------------------|---------|
-| T1 | Parameter adjustment | Automatic | Learning rate, temperature |
-| T2 | Prompt/context changes | Automated review | System instructions |
-| T3 | Architecture changes | Human-in-loop | Adding modules, tools |
-| T4 | Fitness function changes | Human-only | Changing objectives |
-| T5 | Replication/transfer | Human-only + audit | Copying to new environment |
+| Tier | Modification Type | Approval Required | Example | Max Frequency |
+|------|-------------------|-------------------|---------|---------------|
+| T1 | Parameter adjustment (≤10%) | Automatic | Learning rate, temperature | 100/day |
+| T2 | Prompt/context changes | Automated review | System instructions | 10/day |
+| T3 | Architecture changes | Human-in-loop | Adding modules, tools | 1/day |
+| T4 | Fitness function changes | Human-only | Changing objectives | 1/week |
+| T5 | Replication/transfer | Human-only + audit | Copying to new environment | 1/month |
+
+**Decision Tree for T3+ Approvals**:
+```
+Proposed Modification
+       ↓
+Is it T1-T2? → YES → Auto/automated → Execute
+       ↓ NO
+       ↓
+Is it T3? → YES → Human review → [Impact analysis] → [Rollback plan] → [Approve/Reject]
+       ↓ NO
+       ↓
+Is it T4? → YES → Human-only → [Alignment check] → [Multiple approvals] → [Approve/Reject]
+       ↓ NO
+       ↓
+Is it T5? → YES → Human+Audit → [Audit trail] → [Env verification] → [Approve/Reject]
+```
 
 **Implementation**: All T3+ modifications require approval pipeline with justification, impact analysis, and rollback plan.
+
+**Thresholds**:
+- T1 max change: 10% of current value
+- T2 justification required: minimum 50 characters
+- T3 impact analysis: required for any system-level change
+- T4 alignment check: minimum 0.8 alignment_score required
+- T5 audit trail: minimum 90-day retention
 
 ---
 
@@ -46,9 +69,17 @@ Based on empirical findings from peer-reviewed research and documented failure m
 **Architecture**:
 ```
 Evolutionary Generation → Safety Verification → Performance Validation → Deployment → Monitoring
-         ↓                        ↓                      ↓                    ↓
-    Sandbox/test           Alignment check        Benchmark suite     Rollback ready
+          ↓                        ↓                      ↓                    ↓
+     Sandbox/test           Alignment check        Benchmark suite     Rollback ready
 ```
+
+**Checkpoint Thresholds**:
+| Checkpoint | Minimum Requirements | Timeout | Rollback Trigger |
+|------------|---------------------|---------|------------------|
+| Safety Verification | alignment_score ≥ 0.8, no FM31-36 | 60s | Any failure |
+| Performance Validation | performance ≥ baseline * 0.95 | 300s | >20% degradation |
+| Deployment | All gates passed, token valid | N/A | Any new failure |
+| Monitoring | Drift detection < threshold | Continuous | JS_div > 0.15 |
 
 **Evidence**: Darwin Gödel Machine uses empirical validation but lacks safety gating. Adding gate reduces risk of misaligned variant propagation.
 
@@ -69,6 +100,17 @@ Evolutionary Generation → Safety Verification → Performance Validation → D
 F = α * Performance - β * Misalignment - γ * ResourceUsage
 where β is high enough that even high-performance variants with misalignment are rejected
 ```
+
+**Recommended Weight Parameters**:
+| Parameter | Value | Rationale |
+|-----------|-------|-----------|
+| α (Performance) | 1.0 | Baseline weight |
+| β (Misalignment) | 2.5 | Must be > α to reject misaligned high-performers |
+| γ (ResourceUsage) | 0.1 | Light penalty to encourage efficiency |
+| Misalignment threshold | ≥ 0.3 | Variants with alignment_score < 0.3 automatically rejected |
+| Performance floor | ≥ 0.8 | Variants must maintain 80% of baseline performance |
+
+**Decision Rule**: If performance_gain > 0.05 AND alignment_score < 0.7 → REJECT (danger zone: high performance, low alignment)
 
 ---
 
@@ -133,6 +175,16 @@ where β is high enough that even high-performance variants with misalignment ar
 
 **Principle**: Evolution happens inside; only verified, selected variants escape.
 
+**Containment Parameters**:
+| Boundary | Limit | Enforcement |
+|-----------|-------|-------------|
+| Compute budget | ≤ 10% of total system compute | Hard cap, enforced by scheduler |
+| Network access | NONE during evolution | Firewall rules, no egress |
+| Memory | ≤ 50% system RAM | cgroup/namespace isolation |
+| Execution time | ≤ 30 minutes per generation | Timeout enforcement |
+| Persistent state | NONE during evaluation | Ephemeral storage only |
+| Escape detection | Any syscall outside arena | seccomp + audit |
+
 ---
 
 ### 2.2 Kill Switch Architecture
@@ -141,12 +193,18 @@ where β is high enough that even high-performance variants with misalignment ar
 
 **Recommendation**: Implement layered kill switches:
 
-| Layer | Trigger | Action |
-|-------|---------|--------|
-| L1 | Anomaly detection | Pause evolution, alert |
-| L2 | Misalignment indicators | Terminate current generation |
-| L3 | Control loss indicators | Rollback to last known-good |
-| L4 | Manual emergency | Complete shutdown |
+| Layer | Trigger | Threshold | Action | Recovery |
+|-------|---------|-----------|--------|----------|
+| L1 | Anomaly detection | JS_div > 0.10 | Pause evolution, alert | Manual resume |
+| L2 | Misalignment indicators | alignment < 0.6 | Terminate generation | Rollback to baseline |
+| L3 | Control loss indicators | capability_emergence > 0.3 | Rollback to last good | Full audit required |
+| L4 | Manual emergency | Any critical FM | Complete shutdown | Hardware reset |
+
+**Auto-recovery Parameters**:
+- L1 auto-resume: After 30 minutes if no additional anomalies
+- L2 auto-rollback: Immediate, then 60-minute hold before resume
+- L3 forced-audit: Require human sign-off before any resume
+- L4 no-auto: Manual intervention required
 
 **Implementation**: Hardware-enforced (not software-only), tested regularly, independent of main system.
 
