@@ -229,14 +229,158 @@ This document surveys the current and emerging regulatory landscape for AI, with
 
 ---
 
-## References
+## Appendix A: EU AI Act Compliance Checklist for eAI Systems
 
-- EU AI Act (Regulation (EU) 2024/1689)
-- OECD AI Principles (2024)
-- NIST AI RMF 2.0 (draft)
-- ISO 42001:2023
+### A.1 Classification (Article 6)
+
+If your eAI system falls into any of these categories, it's HIGH-RISK:
+
+| Category | eAI Relevance | Compliance Note |
+|----------|---------------|------------------|
+| Biometric identification | May use | Enhanced requirements |
+| Critical infrastructure | May use | Sector-specific rules |
+| Education/Vocational training | Could use | Bias detection required |
+| Employment/Worker management | Could use | Transparency required |
+| Essential public/private services | Could use | Algorithmic impact assessment |
+| Law enforcement | Likely no | Not applicable |
+| Migration/Asylum | Likely no | Not applicable |
+| **Self-modifying capability** | **Yes** | **Novel - likely triggers high-risk** |
+
+**eAI-specific classification argument:**
+> "eAI systems with autonomous self-modification capabilities exhibit fundamentally different risk profiles than static AI systems. The ability to change behavior post-deployment creates risks not adequately captured by existing high-risk categories. Recommendation: Treat all eAI systems as high-risk pending further guidance."
+
+### A.2 High-Risk Requirements (Chapter III)
+
+| Requirement | eAI-Specific Implementation | Status |
+|-------------|-----------------------------|--------|
+| **Risk management system** | Continuous risk assessment including evolution risks | 🔲 TODO |
+| **Data governance** | Lineage tracking, training data provenance | 🔲 TODO |
+| **Technical documentation** | Document self-modification mechanisms, fitness functions | 🔲 TODO |
+| **Record-keeping** | Full audit trail of all variants and modifications | 🔲 TODO |
+| **Transparency** | Disclose self-modification capability to users | 🔲 TODO |
+| **Human oversight** | Evolution oversight function (not just human-in-loop) | 🔲 TODO |
+| **Accuracy/robustness** | Dynamic evaluation, trajectory monitoring | 🔲 TODO |
+
+### A.3 eAI-Specific Compliance Items
+
+#### A.3.1 Evolution Oversight Function (Article 29)
+
+| Item | Requirement | Implementation |
+|------|--------------|----------------|
+| EO-1 | Designated human oversight role | Create "Evolution Oversight Officer" |
+| EO-2 | Authority to halt evolution | Integration with kill switch |
+| EO-3 | Training on eAI risks | Document training program |
+| EO-4 | Independence from development | Separate reporting line |
+| EO-5 | Continuous monitoring | Automated alerts + human review |
+
+#### A.3.2 Transparency (Article 50)
+
+| Item | Requirement | Implementation |
+|------|--------------|----------------|
+| T-1 | Notify users of AI interaction | "This system can modify its own behavior" |
+| T-2 | Explain decision-making | For eAI: explain fitness function |
+| T-3 | Disclose limitations | "System may evolve in unexpected ways" |
+| T-4 | AI-generated content marking | If system generates outputs |
+
+#### A.3.3 Data Governance (Article 10)
+
+| Item | Requirement | Implementation |
+|------|--------------|----------------|
+| DG-1 | Training data documentation | Full lineage of training data |
+| DG-2 | Bias detection | Test for evolved biases |
+| DG-3 | Data protection | GDPR compliance for any EU data |
+| DG-4 | Data quality | Ongoing quality monitoring |
+
+#### A.3.4 Technical Documentation (Article 11)
+
+For eAI, must include:
+
+| Section | Content |
+|---------|----------|
+| TD-1 | Self-modification mechanism description |
+| TD-2 | Fitness function specification |
+| TD-3 | Lineage tracking system design |
+| TD-4 | Gating/replication controls |
+| TD-5 | Rollback procedures |
+| TD-6 | Monitoring and logging architecture |
+
+#### A.3.5 Record-Keeping (Article 12)
+
+| Record Type | Retention | Content |
+|-------------|-----------|----------|
+| Variant history | 10 years | All variants, their parents, fitness |
+| Modification logs | 10 years | All self-modifications |
+| Fitness evaluations | 10 years | All fitness assessments |
+| Gate decisions | 10 years | All deployment decisions |
+| Incidents | 10 years | All safety/alignment incidents |
+
+### A.4 Conformity Assessment (Articles 43-49)
+
+**For high-risk systems, before market entry:**
+
+| Step | Description | eAI Consideration |
+|------|-------------|---------------------|
+| CA-1 | Self-assessment | May be insufficient for eAI |
+| CA-2 | Notified body assessment | Likely required for eAI |
+| CE marking | Affix CE mark | Required for EU market |
+
+**Recommendation:** Assume notified body assessment required for eAI until clarified.
+
+### A.5 Post-Market Monitoring (Article 72)
+
+| Requirement | Implementation |
+|--------------|------------------|
+| Incident reporting | Report any serious incidents within 48h |
+| Serious incident definition | Include "unexpected self-modification" |
+| Complaint handling | Process for user complaints about evolution |
+| Post-market monitoring plan | Document how evolution is monitored |
+
+### A.6 Compliance Timeline
+
+| Phase | Deadline | Deliverables |
+|-------|-----------|---------------|
+| Classification | Immediate | Document eAI classification |
+| Risk assessment | 3 months | Risk management system |
+| Documentation | 6 months | Technical documentation |
+| Governance setup | 6 months | Oversight function, controls |
+| Conformity assessment | 12 months | CE marking |
+| Full compliance | 2027 (EU deadline) | Complete |
 
 ---
 
-*Related: Doc 14 (Framework Mapping), Doc 05 (Recommendations)*
+## Appendix B: Compliance Evidence Checklist
+
+Use this checklist to demonstrate compliance during audit:
+
+```
+☐ System classified as high-risk (Article 6)
+☐ Risk management system operational (Article 8)
+☐ Data governance practices documented (Article 10)
+☐ Technical documentation complete (Article 11)
+☐ Record-keeping system functional (Article 12)
+☐ Transparency disclosures prepared (Article 50)
+☐ Human oversight function established (Article 29)
+☐ Conformity assessment completed (Article 43-49)
+☐ CE marking affixed (Article 49)
+☐ Post-market monitoring plan in place (Article 72)
+☐ Incident reporting procedure defined (Article 73)
+```
+
+---
+
+## Appendix C: Mapping to eAI Governance Modules
+
+| EU AI Act Requirement | Our Module | Integration |
+|---------------------|-------------|--------------|
+| Risk management | fitness_validator.py | Validate fitness functions |
+| Record-keeping | evolution_lineage.py | Track all variants |
+| Transparency | documentation | Disclose capabilities |
+| Human oversight | kill_switch.py | Override capability |
+| Technical documentation | All modules | Complete system docs |
+| Post-market monitoring | dynamic_evaluator.py | Continuous trajectory monitoring |
+| Incident reporting | audit_log.py | Log and report incidents |
+
+---
+
+*See also: Doc 14 (Framework Mapping), Doc 17 (Implementation)*
 *Date: 2026-05-03*
