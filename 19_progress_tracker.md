@@ -29,6 +29,9 @@
 | 16 | Regulatory Landscape for eAI | ✅ Done |
 | 17 | Practical Implementation Pathway | ✅ Done |
 | 18 | eAI Safety Research Agenda | ✅ Done |
+| 23 | Codex Handoff | ✅ Done |
+| 24 | Codex Quick-Start | ✅ Done |
+| 25 | Technical Reference Card | ✅ Done |
 
 ### Git & Infrastructure
 

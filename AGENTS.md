@@ -31,15 +31,41 @@ Documentation repo capturing research on AI systems capable of self-modification
 | 02 | Controlled vs Uncontrolled Evolution | Control spectrum |
 | 03 | AI History | Timeline tagged by paradigm |
 | 04 | The Risks of Agentic AI | CRAB risk mapping |
-| 05 | Recommendations for Control | Technical/governance |
+| 05 | Recommendations for Control | Technical/governance (HARDENED with tactical params) |
 | 06 | Gated Replication | Propagation control |
 | 07 | Lineage Tracking | Visibility |
 | 08 | Selection Pressure Adjustments | Fitness design |
 | 09 | Static vs Dynamic Model Analysis | Evaluation framework |
-| 10 | Open Questions | 22 questions across 7 domains |
-| 11 | Internal Recon Alignment | Maps to existing assets |
+| 10 | Open Questions | 22 questions (PRIORITIZED) |
+| 11 | Internal Recon Alignment | Maps to existing assets (INTEGRATION SPECS) |
 | 12 | AAR After Action Report | Session receipts |
 | 13 | Structure Comparison | Repo comparison |
+| 14 | Governance Framework Mapping | NIST/ISO/SOC2 gaps |
+| 15 | Technical Deep-Dive: Darwin Gödel Machine | DGM implementation details |
+| 16 | Regulatory Landscape for eAI | EU AI Act compliance checklist |
+| 17 | Practical Implementation Pathway | Codex roadmap (12 weeks) |
+| 18 | eAI Safety Research Agenda | Research priorities + methodologies |
+| 20 | Glossary | eAI terminology |
+| 21 | Biological Evolution Analogy | Comparison to natural evolution |
+| 22 | Weaknesses Analysis | Hardened areas |
+| 23 | Codex Handoff | Implementation handoff to Codex |
+| 24 | Codex Quick-Start | 5-min orientation for Codex |
+| 25 | Technical Reference Card | One-page implementation reference |
+
+## Codex Handoff (Doc 23-25)
+
+For Codex agent ready to implement eAI governance modules:
+
+1. **Doc 23** - Full handoff with open questions, recommendations, thresholds
+2. **Doc 24** - Quick-start guide (5 min read)
+3. **Doc 25** - Technical reference card (single-page)
+
+**Implementation order:**
+- `evolution_lineage.py` (W1-2) - Foundation
+- `self_mod_monitor.py` (W3-4)
+- `fitness_validator.py` (W5-6)
+- `gated_replication.py` (W7-8)
+- `dynamic_evaluator.py` (W9-10)
 
 ## Alignment with Existing Assets
 
