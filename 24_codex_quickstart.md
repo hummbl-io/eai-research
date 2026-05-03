@@ -83,7 +83,7 @@ hummbl-governance/
 │   └── ...
 ```
 
-**Your new files go in:** `src/hummbl_governance/`
+**Your new files go in:** `hummbl_governance/`
 
 ---
 
@@ -151,7 +151,7 @@ Each module needs:
 
 ```bash
 # Start new branch
-git checkout -b feat/eai/evolution-lineage
+git checkout -b feat/codex/evolution-lineage
 
 # Work...
 
@@ -166,7 +166,7 @@ git commit -m "feat(eai): add EvolutionLineage foundation module
 Related: Doc 17, Doc 11"
 
 # Push and PR
-git push -u origin feat/eai/evolution-lineage
+git push -u origin feat/codex/evolution-lineage
 ```
 
 ---

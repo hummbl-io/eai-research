@@ -1,8 +1,8 @@
 # Codex Handoff: eAI Governance Implementation
 
-**Date:** 2026-05-03  
-**From:** claude-code (apex)  
-**To:** Codex  
+**Date:** 2026-05-03
+**From:** claude-code (apex)
+**To:** Codex
 **Status:** Ready for implementation
 
 ---

@@ -36,7 +36,7 @@
 ### Git & Infrastructure
 
 - [x] Git initialized locally
-- [x] 2 commits made
+- [x] Multiple commits made
 - [x] AGENTS.md created
 
 ---
@@ -89,7 +89,7 @@
 | # | Bottleneck | Impact | Workaround |
 |---|------------|--------|------------|
 | 1 | **Gitea push blocked** - no credentials in env | Can't push to remote | Keep local, wait for creds |
-| 2 | **Bus not functioning** - stale since March | Can't coordinate with fleet | Continue working, post when fixed |
+| 2 | **Bus coordination** - coordinate with fleet via bus | Required for multi-agent work | Post to bus for visibility |
 | 3 | **Self-modification detection** - no existing module | Need to build from scratch | Start with Doc 17 roadmap |
 | 4 | **Evaluation for dynamic systems** - no existing framework | Point-in-time insufficient | Build dynamic_evaluator.py |
 
@@ -149,7 +149,7 @@
 1. **Continue extending research** - add more technical depth
 2. **Add CLAUDE.md** - for agent context
 3. **Check for Gitea token** - retry push
-4. **Wait for bus ACK** - but continue regardless
+4. **Coordinate via bus** - post to bus for visibility, wait for ACK where required
 5. **Start Codex handoff** - share Doc 17 roadmap
 
 ---

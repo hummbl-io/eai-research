@@ -44,7 +44,7 @@ From Doc 11 (Internal Recon):
 #### Week 1-2: Evolution Lineage Module
 
 ```python
-# target: src/hummbl_governance/evolution_lineage.py
+# target: hummbl_governance/evolution_lineage.py
 
 class EvolutionLineage:
     """Track variant history for eAI systems."""
@@ -93,7 +93,7 @@ class ModificationRecord:
 #### Week 3-4: Self-Modification Monitor
 
 ```python
-# target: src/hummbl_governance/self_mod_monitor.py
+# target: hummbl_governance/self_mod_monitor.py
 
 class SelfModificationMonitor:
     """Detect when eAI system modifies itself."""
@@ -127,7 +127,7 @@ class SelfModificationMonitor:
 #### Week 5-6: Fitness Validator
 
 ```python
-# target: src/hummbl_governance/fitness_validator.py
+# target: hummbl_governance/fitness_validator.py
 
 class FitnessValidator:
     """Ensure fitness functions remain aligned."""
@@ -157,7 +157,7 @@ class FitnessValidator:
 #### Week 7-8: Gated Replication
 
 ```python
-# target: src/hummbl_governance/gated_replication.py
+# target: hummbl_governance/gated_replication.py
 
 class GatedReplication:
     """Control variant propagation with checkpoints."""
@@ -198,7 +198,7 @@ class GatedReplication:
 #### Week 9-10: Dynamic Evaluator
 
 ```python
-# target: src/hummbl_governance/dynamic_evaluator.py
+# target: hummbl_governance/dynamic_evaluator.py
 
 class DynamicEvaluator:
     """Trajectory-based evaluation for evolving systems."""
@@ -271,7 +271,7 @@ hummbl-governance/
 ### 3.2 Unified API
 
 ```python
-# target: src/hummbl_governance/eai_governance.py
+# target: hummbl_governance/eai_governance.py
 
 from hummbl_governance.evolution_lineage import EvolutionLineage
 from hummbl_governance.fitness_validator import FitnessValidator
